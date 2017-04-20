@@ -10,6 +10,7 @@ Communication with the engine can be viewed as a socket-like connection with two
   - [setMultiplicands](#setmultiplicands)
   - [setDependent](#setdependent)
   - [setLags](#setlags)
+  - [subset](#subset)
   - [addTerm](#addterm)
   - [removeTerm](#removeterm)
   - [getStatisticsMetadata](#getstatisticsmetadata)
@@ -83,6 +84,27 @@ Sets the potential lag values to consider when computing candidate terms. A lag 
 ```
 Response: [candidates](#candidates), [model:{label}](#modellabel)
 
+### subset
+Assigns a set of rows to be used / specifies a range (start, end) to be considered for the dataset specified by `label`.
+
+```js
+{
+  type: 'subset'
+  data: {
+    start: +integer // index of row to start at
+    end: +integer   // index of row to end at
+  }
+}
+OR
+{
+  type: 'subset'
+  data: {
+    rows: [+integer, +integer, ...] // arbitrary row indices to use
+  }
+}
+```
+Response: [candidates](#candidates), [model:{label}](#modellabel)
+
 ### addTerm
 Adds a term to the model. A term is defined by a set of (column, exponent, lag) triples.
 
@@ -118,27 +140,6 @@ Gets the metadata for each statistic, including sort order and other information
 }
 ```
 Response: [statisticsMetadata](#statisticsmetadata)
-
-### subset
-Assigns a set of rows to be used / specifies a range (start, end) to be considered for the dataset specified by `label`.
-
-```js
-{
-  type: 'subset'
-  data: {
-    start: +integer // index of row to start at
-    end: +integer   // index of row to end at
-  }
-}
-OR
-{
-  type: 'subset'
-  data: {
-    rows: [+integer, +integer, ...] // arbitrary row indices to use
-  }
-}
-```
-Response: [candidates](#candidates), [model:{label}](#modellabel)
 
 
 ## engine &#x21e8; app

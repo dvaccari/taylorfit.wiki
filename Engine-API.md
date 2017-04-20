@@ -14,6 +14,8 @@ Communication with the engine can be viewed as a socket-like connection with two
   - [addTerm](#addterm)
   - [removeTerm](#removeterm)
   - [getStatisticsMetadata](#getstatisticsmetadata)
+  - [unsubscribeToChanges](#unsubscribetochanges)
+  - [subscribeToChanges](#subscribetochanges)
 - engine &#x21E8; app
   - [candidates](#candidates)
   - [model:{label}](#modellabel)
@@ -140,6 +142,25 @@ Gets the metadata for each statistic, including sort order and other information
 }
 ```
 Response: [statisticsMetadata](#statisticsmetadata)
+
+### unsubscribeToChanges
+Turns off notifications about the model and candidates whenever a parameter changes (ordinarily model & candidates are automatically sent, this prevents that...it is ideal for loading when a lot of these settings are adjusted in a short amount of time).
+
+```js
+{
+  type: 'unsubscribeToChanges'
+}
+```
+
+### subscribeToChanges
+Turns on notifications about the model and candidates whenever a parameter changes. By default, this is on. However, if [unsubscribeToChanges](#unsubscribetochanges) was called at any point, this turn updates back on.
+
+```js
+{
+  type: 'subscribeToChanges'
+}
+```
+Response: [candidates](#candidates), [model:{label}](#modellabel)
 
 
 ## engine &#x21e8; app

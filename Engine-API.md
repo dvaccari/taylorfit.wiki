@@ -15,7 +15,7 @@ Communication with the engine can be viewed as a socket-like connection with two
   - [getStatisticsMetadata](#getstatisticsmetadata)
 - engine &#x21E8; app
   - [candidates](#candidates)
-  - [model](#model)
+  - [model:{label}](#modellabel)
   - [progress.start](#progressstart)
   - [progress](#progress)
   - [progress.end](#progressend)
@@ -27,15 +27,18 @@ Communication with the engine can be viewed as a socket-like connection with two
 Messages understood and received by the engine. If the engine receives a message that does not match any of the following, it will emit an [error](#error).
 
 ### setData
-Assigns a dataset to the model. This will clear all cached information and terms in the model.
+Assigns a dataset to the model for the given `label`. This will clear all cached information and terms in the model for the given `label`.
 
 ```js
 {
   type: 'setData',
-  data: [[number], [number], ...] // MxN matrix
+  data: {
+    data: [[number], [number], ...] // MxN matrix
+    label: string
+  }
 }
 ```
-Response: [candidates](#candidates), [model](#model)
+Response: [candidates](#candidates), [model:{label}](#modellabel)
 
 ### setExponents
 Sets the list of exponents to consider for candidate terms. A candidate term can potentially contain a column raised to any power specified in this list. An exponent can be any real number.
@@ -46,7 +49,7 @@ Sets the list of exponents to consider for candidate terms. A candidate term can
   data: [number, number, ...] // list of exponents
 }
 ```
-Response: [candidates](#candidates), [model](#model)
+Response: [candidates](#candidates), [model:{label}](#modellabel)
 
 ### setMultiplicands
 Sets the maximum number of multiplicands that can appear in any candidate term. A candidate term cannot be composed of more than `n` columns multiplied together
@@ -56,7 +59,7 @@ Sets the maximum number of multiplicands that can appear in any candidate term. 
   data: number // n - the maximum number of multiplicands
 }
 ```
-Response: [candidates](#candidates), [model](#model)
+Response: [candidates](#candidates), [model:{label}](#modellabel)
 
 ### setDependent
 Sets the column in the dataset which is to be considered the dependent variable (or the variable which is to be predicted, a.k.a. **y**). Must be a valid index within the provided data set.
@@ -67,7 +70,7 @@ Sets the column in the dataset which is to be considered the dependent variable 
   data: +integer // index of dependent column
 }
 ```
-Response: [candidates](#candidates), [model](#model)
+Response: [candidates](#candidates), [model:{label}](#modellabel)
 
 ### setLags
 Sets the potential lag values to consider when computing candidate terms. A lag value is an integer that a column is to be shifted down by (for instance, lag = 2 will shift a column down 2 rows). This is useful for time-dependent data in which previous recordings may be helpful in predicting latter values. A lag value can only be positive (otherwise this would mean using future data to predict the present).
@@ -78,7 +81,7 @@ Sets the potential lag values to consider when computing candidate terms. A lag 
   data: [+integer, +integer, ...] // list of lag values
 }
 ```
-Response: [candidates](#candidates), [model](#model)
+Response: [candidates](#candidates), [model:{label}](#modellabel)
 
 ### addTerm
 Adds a term to the model. A term is defined by a set of (column, exponent, lag) triples.
@@ -93,7 +96,7 @@ A term does not necessarily need to be a candidate term in order to be added.
   data: [ [col,exp,lag], [col,exp,lag], ... ] // set of column, exponent, lag triples that define a term
 }
 ```
-Response: [candidates](#candidates), [model](#model)
+Response: [candidates](#candidates), [model:{label}](#modellabel)
 
 ### removeTerm
 Removes a term from the model. Terms are specified in the same way as they are for [addTerm](#addTerm).
@@ -104,7 +107,7 @@ Removes a term from the model. Terms are specified in the same way as they are f
   data: [ [col,exp,lag], [col,exp,lag], ... ] // set of column, exponent, lag triples that define a term
 }
 ```
-Response: [candidates](#candidates), [model](#model)
+Response: [candidates](#candidates), [model:{label}](#modellabel)
 
 ### getStatisticsMetadata
 Gets the metadata for each statistic, including sort order and other information.
@@ -115,6 +118,27 @@ Gets the metadata for each statistic, including sort order and other information
 }
 ```
 Response: [statisticsMetadata](#statisticsmetadata)
+
+### subset
+Assigns a set of rows to be used / specifies a range (start, end) to be considered for the dataset specified by `label`.
+
+```js
+{
+  type: 'subset'
+  data: {
+    start: +integer // index of row to start at
+    end: +integer   // index of row to end at
+  }
+}
+OR
+{
+  type: 'subset'
+  data: {
+    rows: [+integer, +integer, ...] // arbitrary row indices to use
+  }
+}
+```
+Response: [candidates](#candidates), [model:{label}](#modellabel)
 
 
 ## engine &#x21e8; app
@@ -141,12 +165,12 @@ Contains a list of candidate terms along with statistics for each candidate whic
 }
 ```
 
-### model
-Contains statistics for the model as well as for each term within the model.
+### model:{label}
+Contains statistics for the model as well as for each term within the model. `label` is replaced with the dataset label (`fit`/`test`/`validation`).
 
 ```js
 {
-  type: 'model'
+  type: 'model:{label}' // e.g. 'model:fit' | 'model:test' | 'model:validation'
   data: {
     stats: {
       AIC: number,

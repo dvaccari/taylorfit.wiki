@@ -212,7 +212,11 @@ Contains statistics for the model as well as for each term within the model. `la
         F: number,
           ...
       }
-    }, ... ] // for each term in the model
+    }, ... ], // for each term in the model
+
+    predicted: [ number ], // predicted values for the response variable
+    residuals: [ number ], // residual errors
+    graphdata: [ [x, y], [x, y], ... ] // list of coordinates to plot
   }
 }
 ```

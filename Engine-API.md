@@ -249,7 +249,10 @@ Indicates that the long-running process stated by [progress.start](#progressstar
 ```
 
 ### statisticsMetadata
-Contains metadata about each statistic passed through with a term or with the model, including sort order and other relevant information. Note that some statistics may not have some of these fields defined, in which case behavior is undefined (just use the default behavior...for instance sort in ascending order and `globalOnly = false`).
+Contains metadata about each statistic passed through with a term or with the model, including sort order and other relevant information. Note that some statistics may not have some of these fields defined, in which case the defaults should be used.
+
+#### `id`
+Identifier of the statistic. This is the property that will appear in `stats` objects attached to candidate terms or the model.
 
 #### `sort`
 - `>` - ascending order (1 before 2)
@@ -260,16 +263,29 @@ Contains metadata about each statistic passed through with a term or with the mo
 #### `globalOnly`
 Whether or not the statistic should be displayed only on the global statistics table. If `true`, the statistic is considered unimportant for evaluating candidate terms.
 
+#### `candidateOnly`
+Whether or not this statistic is to be displayed next to candidates only and ignored for the model.
+
+#### `displayName`
+Name to use for display purposes.
+
+#### `default`
+If this is true, it should be selected by default when displaying candidates. Sort by whichever.
+
 ```js
 {
   type: 'statisticsMetadata'
-  data: {
-    Rsq: {
-      sort: '>, <, |>|, |<|',  // any one of these is valid
-      globalOnly: boolean
-    }
+  data: [
+    {
+      id: string                       // e.g. "Rsq", "t", "pt", ...
+      sort: '>' | '<' | '|>|' | '|<|'  // (default: '>')
+      globalOnly: boolean              // (default: false)
+      candidateOnly: boolean           // (default: false)
+      format: 'int' | 'float'          // (default: 'float')
+      default: boolean                 // (default: false)
+    },
     ...
-  }
+  ]
 }
 ```
 

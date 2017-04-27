@@ -13,6 +13,7 @@ Communication with the engine can be viewed as a socket-like connection with two
   - [subset](#subset)
   - [addTerm](#addterm)
   - [removeTerm](#removeterm)
+  - [clear](#clear)
   - [getStatisticsMetadata](#getstatisticsmetadata)
   - [unsubscribeToChanges](#unsubscribetochanges)
   - [subscribeToChanges](#subscribetochanges)
@@ -129,6 +130,16 @@ Removes a term from the model. Terms are specified in the same way as they are f
 {
   type: 'addTerm',
   data: [ [col,exp,lag], [col,exp,lag], ... ] // set of column, exponent, lag triples that define a term
+}
+```
+Response: [candidates](#candidates), [model:{label}](#modellabel)
+
+### clear
+Removes all terms from the model and wipes the cache clean, like a self-cleaning oven! Magic!
+
+```js
+{
+  type: 'clear'
 }
 ```
 Response: [candidates](#candidates), [model:{label}](#modellabel)

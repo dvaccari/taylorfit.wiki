@@ -1,5 +1,5 @@
 Welcome to the taylorfit wiki!
-# TaylorFit
+# What is TaylorFit?
 
 TaylorFit is a multivariate polynomial regression application that fits data to
 a predictive model consisting of a polynomial function, such as
@@ -10,14 +10,14 @@ where `x`, `y`, and `xy` are terms selected by the user, and `a`, `b`, and `c`
 are coefficients determined using least squares regression.
 
 
-## On the Web
+# On the Web
 
 The application works entirely client-side in your browser, so there's no need
 to download or install anything and no need to create an account. In order to
 be reasonably efficient, TaylorFit utilizes specific JavaScript primitives and
 browser capabilities that emulate native execution.
 
-
+## Where to Start
 [Architecture](/dvaccari/taylorfit/wiki/Architecture) - 
 Explains the way different parts of the program interact with each other. Read this before you start implementing.
 

@@ -1,4 +1,5 @@
-Welcome to the taylorfit wiki!
+#TaylorFit
+
 ## What is TaylorFit?
 
 TaylorFit is a multivariate polynomial regression application that fits data to
